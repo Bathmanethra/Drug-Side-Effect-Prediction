@@ -39,21 +39,32 @@ export default function Dashboard({ setActivePage }) {
 
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false,
+
+    layout: {
+      padding: 10
+    },
+
     plugins: {
       legend: { display: false },
-      tooltip: {
-        backgroundColor: 'rgba(10,15,30,0.95)',
-        borderColor: 'rgba(56,189,248,0.2)',
-        borderWidth: 1,
-        titleColor: '#94a3b8',
-        bodyColor: '#38bdf8',
-        callbacks: { label: ctx => ` ${ctx.raw}% Accuracy` }
-      }
     },
+
     scales: {
-      x: { grid: { color: 'rgba(56,189,248,0.04)' }, ticks: { color: '#475569' } },
-      y: { grid: { color: 'rgba(56,189,248,0.04)' }, ticks: { color: '#475569' }, min: 60, max: 100 },
-    },
+      x: {
+        grid: { display: false },
+        ticks: {
+          autoSkip: true,
+          maxTicksLimit: 6
+        }
+      },
+      y: {
+        min: 0,
+        max: 100, // 🔥 locks chart height (MAIN FIX)
+        ticks: {
+          stepSize: 10
+        }
+      }
+    }
   }
 
   return (
@@ -86,7 +97,6 @@ export default function Dashboard({ setActivePage }) {
 
       {/* Main grid */}
       <div className="grid grid-cols-3 gap-6 mb-6">
-        {/* Model Accuracy Bars */}
         <div className="col-span-2 glass-card p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -101,7 +111,6 @@ export default function Dashboard({ setActivePage }) {
           ))}
         </div>
 
-        {/* Quick Predict CTA */}
         <div className="flex flex-col gap-4">
           <div className="glass-card p-6 flex-1 flex flex-col justify-between"
             style={{ background: 'linear-gradient(135deg,rgba(14,165,233,0.08),rgba(45,212,191,0.04))', border: '1px solid rgba(56,189,248,0.15)' }}>
@@ -142,8 +151,8 @@ export default function Dashboard({ setActivePage }) {
       {/* Chart */}
       <div className="glass-card p-6">
         <h2 className="text-lg font-bold text-white mb-6">Accuracy Chart — All Models</h2>
-        <div style={{ height: 240 }}>
-          <Bar data={chartData} options={{ ...chartOptions, maintainAspectRatio: false }} />
+        <div style={{ height: '240px', overflow: 'hidden' }}>
+          <Bar data={chartData} options={chartOptions} />
         </div>
       </div>
     </div>

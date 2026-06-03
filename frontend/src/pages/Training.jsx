@@ -83,7 +83,7 @@ export default function Training() {
                   <span className="font-semibold text-sm" style={{ color: selected.includes(m) ? MODEL_COLORS[m] : '#64748b' }}>
                     {m}
                   </span>
-                  {m === 'GAT' && <span className="text-xs px-1.5 py-0.5 rounded font-bold" style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}>NEW</span>}
+                  {m === 'GAT' && <span className="text-xs px-1.5 py-0.5 rounded font-bold" style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}>BEST</span>}
                 </div>
                 <div className="text-xs pl-5" style={{ color: '#334155' }}>{MODEL_DESC[m]}</div>
               </button>
@@ -151,7 +151,7 @@ export default function Training() {
                         <div className="flex items-center gap-2">
                           <CheckCircle size={13} style={{ color: '#2dd4bf' }} />
                           <span className="font-semibold text-white">{m.name}</span>
-                          {m.name === 'GAT' && <span className="text-xs px-1.5 py-0.5 rounded font-bold" style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}>NEW</span>}
+                          {m.name === 'GAT' && <span className="text-xs px-1.5 py-0.5 rounded font-bold" style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}>BEST</span>}
                         </div>
                       </td>
                       <td className="font-bold" style={{ color: MODEL_COLORS[m.name] }}>{Math.round((m.accuracy || 0) * 100)}%</td>

@@ -4,7 +4,7 @@ import { LayoutDashboard, Pill, BrainCircuit, Database, History, Zap, ChevronRig
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'predict', label: 'Drug Prediction', icon: Pill },
-  { id: 'models', label: 'Model Comparison', icon: BrainCircuit },
+  
   { id: 'dataset', label: 'Dataset Analysis', icon: Database },
   { id: 'history', label: 'Prediction History', icon: History },
   { id: 'training', label: 'Train Models', icon: Zap },
@@ -23,7 +23,7 @@ export default function Sidebar({ activePage, setActivePage }) {
             <Atom size={22} color="white" />
           </div>
           <div>
-            <div className="font-bold text-white text-sm leading-tight">NeuroDrug AI</div>
+            <div className="font-bold text-white text-sm leading-tight">DrugWise</div>
             <div className="text-xs mt-0.5" style={{ color: '#334155' }}>Side Effect Predictor</div>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function Sidebar({ activePage, setActivePage }) {
       </div>
 
       <div className="px-6 pb-4 text-center text-xs" style={{ color: '#1e3a5f' }}>
-        Final Year Project · 2024
+        Final Year Project 
       </div>
     </aside>
   )

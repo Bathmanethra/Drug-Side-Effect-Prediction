@@ -104,7 +104,7 @@ export default function Models() {
                     <span className="font-semibold text-white">{m.name}</span>
                     {m.name === 'GAT' && (
                       <span className="text-xs font-bold px-1.5 py-0.5 rounded"
-                        style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}>NEW</span>
+                        style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}>BEST</span>
                     )}
                   </div>
                 </td>

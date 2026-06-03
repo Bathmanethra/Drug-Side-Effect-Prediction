@@ -19,7 +19,7 @@ export default function ModelAccuracyBar({ name, accuracy, isNew }) {
         {isNew && (
           <span className="text-xs font-bold px-1.5 py-0.5 rounded"
             style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24', border: '1px solid rgba(251,191,36,0.3)' }}>
-            NEW
+            BEST
           </span>
         )}
       </div>

@@ -35,12 +35,27 @@ export default function Predict() {
 
   const handlePredict = async () => {
     if (!drugName.trim()) { setError('Please enter a drug name.'); return }
-    setLoading(true); setError(''); setResult(null); setShowSuggestions(false)
+
+    // 1. Strict Validation: Check if the input is actually in the drug list
+    const isRealDrug = allDrugs.some(d => d.toLowerCase() === drugName.trim().toLowerCase());
+
+    if (!isRealDrug) {
+      setError(`"${drugName}" is not a valid drug in our database. Please select a drug from the suggestions.`);
+      setResult(null);
+      return;
+    }
+
+    // 2. Proceed only if it's a real drug
+    setLoading(true); 
+    setError(''); 
+    setResult(null); 
+    setShowSuggestions(false);
+    
     try {
       const res = await predictSideEffects(drugName.trim(), selectedModel)
       setResult(res.data)
     } catch (e) {
-      setError(e.response?.data?.detail || 'Prediction failed. Is the backend running?')
+      setError(e.response?.data?.detail || 'Prediction failed.')
     }
     setLoading(false)
   }
@@ -70,7 +85,19 @@ export default function Predict() {
                 placeholder="e.g. Aspirin, Metformin..."
                 value={drugName}
                 onChange={e => handleInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handlePredict()}
+                onKeyDown={e => {
+  if (e.key === 'Enter') {
+    // If there's a suggestion visible, pick the first one automatically
+    if (showSuggestions && suggestions.length > 0) {
+      setDrugName(suggestions[0]);
+      setShowSuggestions(false);
+      // We use the suggestion directly since state updates are async
+      handlePredictWithDrug(suggestions[0]); 
+    } else {
+      handlePredict();
+    }
+  }
+}}
               />
               {showSuggestions && (
                 <div className="absolute left-0 right-0 top-full mt-1 z-50 rounded-xl overflow-hidden"

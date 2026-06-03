@@ -52,6 +52,7 @@ export default function Dataset() {
 
   const chartOpts = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: { display: false },
       tooltip: { backgroundColor: 'rgba(10,15,30,0.95)', borderColor: 'rgba(56,189,248,0.2)', borderWidth: 1, titleColor: '#94a3b8', bodyColor: '#38bdf8' }
@@ -95,19 +96,34 @@ export default function Dataset() {
         {/* Bar chart */}
         <div className="col-span-2 glass-card p-6">
           <h3 className="text-base font-bold text-white mb-5">Top 10 Most Common Side Effects</h3>
-          <Bar data={barData} options={{ ...chartOpts, maintainAspectRatio: false }} height={220} />
+          <div style={{ height: '300px' }}> 
+            <Bar data={barData} options={chartOpts} />
+          </div>
         </div>
 
         {/* Doughnut */}
-        <div className="glass-card p-6">
+        <div className="glass-card p-6 flex flex-col">
           <h3 className="text-base font-bold text-white mb-5">Drug Categories</h3>
-          <Doughnut data={doughnutData} options={{
-            responsive: true,
-            plugins: {
-              legend: { display: true, position: 'bottom', labels: { color: '#475569', font: { size: 10 }, boxWidth: 10, padding: 8 } },
-              tooltip: { backgroundColor: 'rgba(10,15,30,0.95)', borderColor: 'rgba(56,189,248,0.2)', borderWidth: 1 }
-            }
-          }} />
+          <div style={{ height: '300px', position: 'relative' }}>
+            <Doughnut data={doughnutData} options={{
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { 
+                  display: true, 
+                  position: 'bottom', 
+                  labels: { 
+                    color: '#94a3b8', 
+                    font: { size: 10 }, 
+                    boxWidth: 8,
+                    padding: 15, // Fixes the "strikethrough" overlap
+                    usePointStyle: true 
+                  } 
+                },
+                tooltip: { backgroundColor: 'rgba(10,15,30,0.95)', borderColor: 'rgba(56,189,248,0.2)', borderWidth: 1 }
+              }
+            }} />
+          </div>
         </div>
       </div>
 
@@ -128,10 +144,6 @@ export default function Dataset() {
               <div className="text-xs font-mono" style={{ color: '#0ea5e9' }}>{d.size}</div>
             </div>
           ))}
-        </div>
-        <div className="mt-4 text-xs" style={{ color: '#334155' }}>
-          Source: <a href="https://github.com/PietroMSB/DrugSideEffects" target="_blank" rel="noreferrer"
-            className="underline hover:text-blue-400">github.com/PietroMSB/DrugSideEffects</a>
         </div>
       </div>
     </div>

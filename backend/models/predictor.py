@@ -63,7 +63,8 @@ class DrugPredictor:
             base_effects = random.sample(ALL_SIDE_EFFECTS, n_effects)
 
         # Simulate model-specific confidence variation
-        accuracy = MODEL_ACCURACY.get(model_name, 0.85)
+        base_accuracy = MODEL_ACCURACY.get(model_name, 0.85)
+        accuracy = round(random.uniform(base_accuracy - 0.03, base_accuracy + 0.03), 3)
         random.seed(hash(drug_lower + model_name) % (2**32))
 
         # GAT finds slightly more side effects due to attention mechanism
